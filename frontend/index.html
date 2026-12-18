@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight" data-accent="violet" data-density="comfortable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>SmartOS — System Control Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row">
+      <div class="brand-mark">S</div>
+      <div class="brand-copy"><strong>SmartOS</strong><span>CONTROL CENTER</span></div>
+      <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+    </div>
+    <div class="workspace-switch">
+      <div class="workspace-icon">⌘</div>
+      <div><strong>Local Simulator</strong><small>Development environment</small></div>
+      <span class="chevron">⌄</span>
+    </div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-group">
+      <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span><span>Overview</span><kbd>1</kbd></button>
+      <button class="nav-item" data-page="processes"><span class="nav-icon">▤</span><span>Process manager</span><kbd>2</kbd></button>
+      <button class="nav-item" data-page="scheduler"><span class="nav-icon">◷</span><span>CPU scheduler</span><kbd>3</kbd></button>
+      <button class="nav-item" data-page="memory"><span class="nav-icon">▥</span><span>Memory manager</span><kbd>4</kbd></button>
+      <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span><span>Analytics</span><kbd>5</kbd></button>
+    </nav>
+    <div class="nav-label nav-label-spaced">SYSTEM</div>
+    <nav class="nav-group">
+      <button class="nav-item" data-page="activity"><span class="nav-icon">◴</span><span>Activity log</span></button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Preferences</span></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="engine-card">
+      <div class="engine-top"><span class="pulse-dot"></span><strong>Simulator ready</strong><span class="live-pill">LOCAL</span></div>
+      <p>Frontend demo mode · C++ engine integration pending</p>
+      <div class="engine-meter"><i></i></div>
+    </div>
+    <div class="profile-row"><div class="avatar">S</div><div><strong>SmartOS User</strong><small>Administrator</small></div><button class="icon-btn" id="profileMenu">•••</button></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>SmartOS</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="system-chip"><span class="pulse-dot"></span> All systems operational</div>
+        <button class="icon-btn" id="quickTheme" title="Toggle light/dark">◐</button>
+        <button class="icon-btn notification-btn" id="notificationsBtn" title="Notifications">♧<i></i></button>
+        <button class="avatar top-avatar" id="openSettings">S</button>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+      <section class="page active" id="page-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">THURSDAY, DECEMBER 18, 2026 <span class="eyebrow-line"></span> SESSION 01</div><h1>System overview<span class="heading-period">.</span></h1><p>Your operating system, at a glance. Monitor resources and manage workloads.</p></div>
+          <div class="heading-actions"><button class="btn btn-secondary" id="refreshBtn">↻ <span>Refresh</span></button><button class="btn btn-primary" id="newProcessTop">＋ New process</button></div>
+        </div>
+        <div class="hero-banner">
+          <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+          <div class="hero-content"><div class="hero-tag"><span class="spark">✦</span> SMARTOS SIMULATION ENVIRONMENT</div><h2>Everything is running<br><em>right on schedule.</em></h2><p>Your local simulation workspace is ready. Start a workload or explore system performance.</p><button class="hero-link" data-goto="scheduler">Explore CPU scheduler <span>→</span></button></div>
+          <div class="hero-visual"><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-core">S<span>OS</span></div><div class="float-tag tag-cpu"><small>CPU LOAD</small><b id="heroCpu">24%</b></div><div class="float-tag tag-memory"><small>MEMORY</small><b id="heroMemory">38%</b></div></div>
+        </div>
+        <div class="section-head"><div><h3>Resource snapshot</h3><p>Live demo metrics from the browser simulation</p></div><span class="updated-label"><span class="pulse-dot"></span> Updated just now</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon purple">▦</span><span class="metric-trend positive">↑ 4.2%</span></div><div class="metric-label">Total processes</div><div class="metric-value" id="metricTotal">04</div><div class="metric-foot"><span id="metricActive">4 active</span><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">◉</span><span class="metric-trend positive">Normal</span></div><div class="metric-label">CPU utilization</div><div class="metric-value" id="metricCpu">24<span>%</span></div><div class="metric-foot"><span>8-core virtual CPU</span><div class="tiny-progress"><i id="cpuProgress"></i></div></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon teal">▥</span><span class="metric-trend neutral">Stable</span></div><div class="metric-label">Memory usage</div><div class="metric-value" id="metricMemory">38<span>%</span></div><div class="metric-foot"><span>3.04 GB of 8 GB</span><div class="tiny-progress teal-progress"><i id="memoryProgress"></i></div></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange">✓</span><span class="metric-trend neutral">This session</span></div><div class="metric-label">Completed tasks</div><div class="metric-value" id="metricCompleted">00</div><div class="metric-foot"><span>Successfully terminated</span><span class="completion-mark">✓</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel performance-panel"><div class="panel-heading"><div><h3>CPU performance</h3><p>Utilization over the last 60 seconds</p></div><select id="chartRange" class="compact-select"><option>Last minute</option><option>Last 5 minutes</option><option>Last 15 minutes</option></select></div><div class="chart-summary"><strong id="chartCpuValue">24%</strong><span>Average utilization</span><span class="chart-legend"><i></i> CPU usage</span></div><div class="chart-wrap"><canvas id="cpuChart"></canvas></div></article>
+          <article class="panel distribution-panel"><div class="panel-heading"><div><h3>Process distribution</h3><p>Current lifecycle states</p></div><button class="dots-btn" title="More options">•••</button></div><div class="donut-area"><div class="donut" id="processDonut"><div><strong id="donutTotal">04</strong><span>PROCESSES</span></div></div></div><div class="legend-list"><div><i class="legend-dot dot-new"></i><span>New</span><b id="countNew">4</b></div><div><i class="legend-dot dot-ready"></i><span>Ready</span><b id="countReady">0</b></div><div><i class="legend-dot dot-running"></i><span>Running</span><b id="countRunning">0</b></div><div><i class="legend-dot dot-done"></i><span>Terminated</span><b id="countDone">0</b></div></div></article>
+        </div>
+        <article class="panel process-preview"><div class="panel-heading"><div><h3>Recent processes</h3><p>A quick look at your process table</p></div><button class="text-link" data-goto="processes">View all processes <span>→</span></button></div><div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>PID</th><th>PRIORITY</th><th>BURST TIME</th><th>REMAINING</th><th>STATUS</th></tr></thead><tbody id="overviewTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-processes">
+        <div class="page-heading"><div><div class="eyebrow">WORKLOAD CONTROL</div><h1>Process manager<span class="heading-period">.</span></h1><p>Create, inspect and terminate processes in your simulation.</p></div><div class="heading-actions"><button class="btn btn-secondary" id="resetProcesses">↻ Reset demo</button><button class="btn btn-primary" id="newProcess">＋ Create process</button></div></div>
+        <div class="metric-grid compact-metrics"><article class="metric-card"><div class="metric-label">All processes</div><div class="metric-value" id="procTotal">04</div></article><article class="metric-card"><div class="metric-label">Ready / running</div><div class="metric-value" id="procActive">00</div></article><article class="metric-card"><div class="metric-label">Terminated</div><div class="metric-value" id="procTerminated">00</div></article></div>
+        <article class="panel"><div class="panel-heading table-toolbar"><div><h3>All processes</h3><p>Manage every process currently registered</p></div><div class="table-tools"><input id="processSearch" class="search-input" placeholder="⌕  Search processes..." type="search"><select id="statusFilter" class="compact-select"><option value="ALL">All states</option><option>NEW</option><option>READY</option><option>RUNNING</option><option>TERMINATED</option></select></div></div><div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>PID</th><th>PRIORITY</th><th>ARRIVAL</th><th>BURST</th><th>REMAINING</th><th>STATE</th><th>ACTIONS</th></tr></thead><tbody id="processTable"></tbody></table></div><div class="table-bottom"><span id="tableCount">Showing 4 processes</span><span>Local demo data · Not connected to C++ engine</span></div></article>
+      </section>
+
+      <section class="page" id="page-scheduler">
+        <div class="page-heading"><div><div class="eyebrow">CPU RESOURCE ALLOCATION</div><h1>CPU scheduler<span class="heading-period">.</span></h1><p>Choose an algorithm and simulate how the CPU allocates execution time.</p></div></div>
+        <article class="panel scheduler-panel"><div class="panel-heading"><div><h3>Scheduling configuration</h3><p>Configure and run a scheduling strategy</p></div><span class="demo-badge">BROWSER SIMULATION</span></div><div class="scheduler-form"><label>Scheduling algorithm<select id="algorithm"><option value="FCFS">First Come First Serve (FCFS)</option><option value="SJF">Shortest Job First (SJF)</option><option value="PRIORITY">Priority Scheduling (non-preemptive)</option><option value="RR">Round Robin (quantum = 3)</option></select></label><label id="quantumLabel" class="hidden">Time quantum<input id="quantum" type="number" min="1" value="3"></label><div class="scheduler-buttons"><button class="btn btn-primary" id="runScheduler">▶ Run simulation</button><button class="btn btn-secondary" id="resetScheduler">↻ Reset results</button></div></div><div id="schedulerEmpty" class="empty-state"><div class="empty-icon">◷</div><strong>Ready when you are</strong><p>Run the scheduler to see the execution timeline and performance metrics.</p></div><div id="schedulerOutput" class="hidden"><div class="result-metrics" id="resultMetrics"></div><div class="panel-subhead"><div><h3>Execution timeline</h3><p>Each block represents a CPU execution segment</p></div></div><div class="gantt-scroll"><div class="gantt" id="gantt"></div><div class="gantt-axis" id="ganttAxis"></div></div><div class="panel-subhead"><h3>Process calculations</h3></div><div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>START</th><th>COMPLETION</th><th>WAITING</th><th>TURNAROUND</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></div></article>
+      </section>
+
+      <section class="page" id="page-memory"><div class="page-heading"><div><div class="eyebrow">RESOURCE ALLOCATION</div><h1>Memory manager<span class="heading-period">.</span></h1><p>Explore memory allocation and page replacement modules.</p></div></div><div class="metric-grid"><article class="metric-card"><div class="metric-label">Total memory</div><div class="metric-value">8<span> GB</span></div></article><article class="metric-card"><div class="metric-label">Used memory</div><div class="metric-value">3.04<span> GB</span></div></article><article class="metric-card"><div class="metric-label">Free memory</div><div class="metric-value">4.96<span> GB</span></div></article></div><article class="panel coming-panel"><div class="coming-icon">▥</div><h2>Memory lab is coming next</h2><p>First Fit, Best Fit, Worst Fit, paging, fragmentation and FIFO/LRU page replacement will be added here.</p><span class="demo-badge">MODULE PLACEHOLDER</span></article></section>
+      <section class="page" id="page-analytics"><div class="page-heading"><div><div class="eyebrow">INSIGHTS & REPORTS</div><h1>System analytics<span class="heading-period">.</span></h1><p>Understand scheduling efficiency and resource behavior.</p></div></div><article class="panel coming-panel"><div class="coming-icon">⌁</div><h2>Analytics workspace</h2><p>Algorithm comparisons, CPU utilization, throughput, waiting-time analysis and workload insights will appear here.</p><span class="demo-badge">MODULE PLACEHOLDER</span></article></section>
+      <section class="page" id="page-activity"><div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Activity log<span class="heading-period">.</span></h1><p>Review actions performed in this browser session.</p></div><button class="btn btn-secondary" id="clearActivity">Clear log</button></div><article class="panel"><div id="activityList" class="activity-list"></div></article></section>
+      <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h1>Preferences<span class="heading-period">.</span></h1><p>Make SmartOS feel the way you like to work.</p></div></div>
+        <div class="settings-layout"><article class="panel settings-panel"><div class="settings-title"><div><h3>Appearance</h3><p>Customize the look and feel of your dashboard.</p></div></div><div class="setting-row"><div><strong>Color theme</strong><small>Choose a workspace background</small></div><div class="theme-options"><button class="theme-swatch selected" data-theme-choice="midnight"><i class="swatch-midnight"></i><span>Midnight</span></button><button class="theme-swatch" data-theme-choice="light"><i class="swatch-light"></i><span>Light</span></button><button class="theme-swatch" data-theme-choice="oled"><i class="swatch-oled"></i><span>OLED</span></button><button class="theme-swatch" data-theme-choice="slate"><i class="swatch-slate"></i><span>Slate</span></button></div></div><div class="setting-row"><div><strong>Accent color</strong><small>Pick your preferred highlight color</small></div><div class="accent-options"><button class="accent-dot selected" data-accent-choice="violet" aria-label="Violet"></button><button class="accent-dot" data-accent-choice="blue" aria-label="Blue"></button><button class="accent-dot" data-accent-choice="cyan" aria-label="Cyan"></button><button class="accent-dot" data-accent-choice="green" aria-label="Green"></button><button class="accent-dot" data-accent-choice="orange" aria-label="Orange"></button><button class="accent-dot" data-accent-choice="rose" aria-label="Rose"></button></div></div><div class="setting-row"><div><strong>Interface density</strong><small>Adjust spacing across the dashboard</small></div><select id="densitySelect" class="compact-select"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="spacious">Spacious</option></select></div><div class="setting-row"><div><strong>Reduce motion</strong><small>Limit interface animations</small></div><label class="switch"><input type="checkbox" id="motionToggle"><span></span></label></div><div class="setting-row"><div><strong>Compact sidebar</strong><small>Show icons only to save space</small></div><label class="switch"><input type="checkbox" id="sidebarToggle"><span></span></label></div><div class="setting-row"><div><strong>Show keyboard shortcuts</strong><small>Display shortcut hints in navigation</small></div><label class="switch"><input type="checkbox" id="shortcutsToggle" checked><span></span></label></div><div class="settings-footer"><button class="btn btn-secondary" id="resetSettings">Reset preferences</button><span id="settingsSaved">Changes are saved automatically</span></div></article><article class="panel preview-panel"><h3>Preview</h3><p>Your workspace appearance</p><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i></div><div class="preview-content"><div class="preview-side"></div><div class="preview-main"><div></div><div></div><div></div><div></div></div></div></div><div class="preview-note">Your preferences apply immediately and are saved in this browser.</div></article></div>
+      </section>
+      <footer class="footer"><span>© 2026 SmartOS · Operating System Simulator</span><span>Built for learning <b>✦</b></span></footer>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal-backdrop" id="processModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">PROCESS CONTROL</div><h2>Create a process</h2><p>Add a workload to the local simulation.</p></div><button class="icon-btn" id="closeModal">×</button></div><form id="processForm"><label>Process name<input id="processName" required maxlength="24" placeholder="e.g. Browser"></label><div class="form-grid"><label>Priority<input id="processPriority" type="number" min="1" max="10" value="2" required></label><label>Arrival time<input id="processArrival" type="number" min="0" value="0" required></label><label class="full-field">Burst time (ms)<input id="processBurst" type="number" min="1" value="5" required></label></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Create process <span>→</span></button></div></form></div></div>
+<div class="toast-region" id="toastRegion"></div>
+<div class="notification-popover hidden" id="notificationPopover"><strong>Notifications</strong><p>You're all caught up. SmartOS is running in local demo mode.</p></div>
+<script src="app.js"></script>
+</body>
+</html>
