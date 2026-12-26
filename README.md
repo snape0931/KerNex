@@ -28,11 +28,8 @@ The project combines object-oriented programming, algorithm design, concurrency 
 ## Dashboard
 
 <p align="center">
-  <img src="docs/images/dashboard.png" alt="KerNex Dashboard" width="100%" />
-</p>
-
-<p align="center">
-  <i>KerNex interactive dashboard — replace this placeholder with an actual application screenshot.</i>
+  <i><img width="1891" height="906" alt="image" src="https://github.com/user-attachments/assets/2070040b-e43b-4f47-ae07-a4c14fabf7e5" />
+</i>
 </p>
 
 ## Core Features
@@ -168,7 +165,6 @@ KerNex/
 └── README.md
 ```
 
-*The tree above describes the main project organization; adjust individual filenames if your local version differs.*
 
 ## Getting Started
 
@@ -277,17 +273,3 @@ Building KerNex involves practical application of:
 - REST API development
 - Frontend-backend integration
 - Algorithm implementation and testing
-
-## Author
-
-**Saumya Srivastava**
-
-BITS Pilani, K. K. Birla Goa Campus
-
-[GitHub](https://github.com/snape0931)
-
----
-
-<p align="center">
-  <b>KerNex — Exploring the mechanics behind an operating system.</b>
-</p>
