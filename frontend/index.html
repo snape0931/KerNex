@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="midnight" data-accent="violet" data-density="comfortable">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
 <div class="app-shell" id="appShell">
   <aside class="sidebar" id="sidebar">
     <div class="brand-row">
-      <div class="brand-mark">S</div>
+      <div class="brand-mark">K</div>
       <div class="brand-copy"><strong>KerNex</strong><span>CONTROL CENTER</span></div>
       <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
     </div>
@@ -26,7 +26,7 @@
       <button class="nav-item" data-page="processes"><span class="nav-icon">▤</span><span>Process manager</span><kbd>2</kbd></button>
       <button class="nav-item" data-page="scheduler"><span class="nav-icon">◷</span><span>CPU scheduler</span><kbd>3</kbd></button>
       <button class="nav-item" data-page="memory"><span class="nav-icon">▥</span><span>Memory manager</span><kbd>4</kbd></button>
-      <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span><span>Analytics</span><kbd>5</kbd></button>
+      
     </nav>
     <div class="nav-label nav-label-spaced">SYSTEM</div>
     <nav class="nav-group">
@@ -65,7 +65,7 @@
         <div class="hero-banner">
           <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
           <div class="hero-content"><div class="hero-tag"><span class="spark">✦</span> KERNEX SIMULATION ENVIRONMENT</div><h2>Everything is running<br><em>right on schedule.</em></h2><p>Your local simulation workspace is ready. Start a workload or explore system performance.</p><button class="hero-link" data-goto="scheduler">Explore CPU scheduler <span>→</span></button></div>
-          <div class="hero-visual"><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-core">S<span>OS</span></div><div class="float-tag tag-cpu"><small>CPU LOAD</small><b id="heroCpu">24%</b></div><div class="float-tag tag-memory"><small>MEMORY</small><b id="heroMemory">38%</b></div></div>
+          <div class="hero-visual"><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-core">K<span>NX</span></div><div class="float-tag tag-cpu"><small>CPU LOAD</small><b id="heroCpu">24%</b></div><div class="float-tag tag-memory"><small>MEMORY</small><b id="heroMemory">38%</b></div></div>
         </div>
         <div class="section-head"><div><h3>Resource snapshot</h3><p>Live demo metrics from the browser simulation</p></div><span class="updated-label"><span class="pulse-dot"></span> Updated just now</span></div>
         <div class="metric-grid">
@@ -89,10 +89,10 @@
 
       <section class="page" id="page-scheduler">
         <div class="page-heading"><div><div class="eyebrow">CPU RESOURCE ALLOCATION</div><h1>CPU scheduler<span class="heading-period">.</span></h1><p>Choose an algorithm and simulate how the CPU allocates execution time.</p></div></div>
-        <article class="panel scheduler-panel"><div class="panel-heading"><div><h3>Scheduling configuration</h3><p>Configure and run a scheduling strategy</p></div><span class="demo-badge">C++ ENGINE</span></div><div class="scheduler-form"><label>Scheduling algorithm<select id="algorithm"><option value="FCFS">First Come First Serve (FCFS)</option><option value="SJF">Shortest Job First (SJF)</option><option value="PRIORITY">Priority Scheduling (non-preemptive)</option><option value="RR">Round Robin (quantum = 3)</option></select></label><label id="quantumLabel" class="hidden">Time quantum<input id="quantum" type="number" min="1" value="3"></label><div class="scheduler-buttons"><button class="btn btn-primary" id="runScheduler">▶ Run simulation</button><button class="btn btn-secondary" id="resetScheduler">↻ Reset results</button></div></div><div id="schedulerEmpty" class="empty-state"><div class="empty-icon">◷</div><strong>Ready when you are</strong><p>Run the scheduler to see the execution timeline and performance metrics.</p></div><div id="schedulerOutput" class="hidden"><div class="result-metrics" id="resultMetrics"></div><div class="panel-subhead"><div><h3>Execution timeline</h3><p>Each block represents a CPU execution segment</p></div></div><div class="gantt-scroll"><div class="gantt" id="gantt"></div><div class="gantt-axis" id="ganttAxis"></div></div><div class="panel-subhead"><h3>Process calculations</h3></div><div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>START</th><th>COMPLETION</th><th>WAITING</th><th>TURNAROUND</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></div></article>
+        <article class="panel scheduler-panel"><div class="panel-heading"><div><h3>Scheduling configuration</h3><p>Configure and run a scheduling strategy</p></div><span class="demo-badge">C++ ENGINE</span></div><div class="scheduler-form"><label>Scheduling algorithm<select id="algorithm"><option value="FCFS">First Come First Serve (FCFS)</option><option value="SJF">Shortest Job First (SJF)</option><option value="PRIORITY">Priority Scheduling (non-preemptive)</option><option value="SRTF">Shortest Remaining Time First (preemptive)</option><option value="RR">Round Robin (quantum = 3)</option></select></label><label id="quantumLabel" class="hidden">Time quantum<input id="quantum" type="number" min="1" value="3"></label><div class="scheduler-buttons"><button class="btn btn-primary" id="runScheduler">▶ Run simulation</button><button class="btn btn-secondary" id="resetScheduler">↻ Reset results</button></div></div><div id="schedulerEmpty" class="empty-state"><div class="empty-icon">◷</div><strong>Ready when you are</strong><p>Run the scheduler to see the execution timeline and performance metrics.</p></div><div id="schedulerOutput" class="hidden"><div class="result-metrics" id="resultMetrics"></div><div class="panel-subhead"><div><h3>Execution timeline</h3><p>Each block represents a CPU execution segment</p></div></div><div class="gantt-scroll"><div class="gantt" id="gantt"></div><div class="gantt-axis" id="ganttAxis"></div></div><div class="panel-subhead"><h3>Process calculations</h3></div><div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>START</th><th>COMPLETION</th><th>WAITING</th><th>TURNAROUND</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></div></article>
       </section>
 
-      <section class="page" id="page-memory"><div class="page-heading"><div><div class="eyebrow">RESOURCE ALLOCATION</div><h1>Memory manager<span class="heading-period">.</span></h1><p>Explore memory allocation and page replacement modules.</p></div></div><div class="metric-grid"><article class="metric-card"><div class="metric-label">Total memory</div><div class="metric-value">8<span> GB</span></div></article><article class="metric-card"><div class="metric-label">Used memory</div><div class="metric-value">3.04<span> GB</span></div></article><article class="metric-card"><div class="metric-label">Free memory</div><div class="metric-value">4.96<span> GB</span></div></article></div><article class="panel coming-panel"><div class="coming-icon">▥</div><h2>Memory lab is coming next</h2><p>First Fit, Best Fit, Worst Fit, paging, fragmentation and FIFO/LRU page replacement will be added here.</p><span class="demo-badge">MODULE PLACEHOLDER</span></article></section>
+      <section class="page" id="page-memory"><div class="page-heading"><div><div class="eyebrow">RESOURCE ALLOCATION</div><h1>Memory manager<span class="heading-period">.</span></h1><p>Explore memory allocation and page replacement modules.</p></div></div><article class="panel"><div class="panel-heading"><div><h3>Memory allocation</h3><p>Free blocks in KB: 100, 500, 200, 300, 600</p></div></div><div class="scheduler-form"><label>Request size (KB)<input id="fitSize" type="number" min="1" value="212"></label><label>Strategy<select id="fitType"><option value="first">First fit</option><option value="best">Best fit</option><option value="worst">Worst fit</option></select></label><div class="scheduler-buttons"><button class="btn btn-primary" id="runFit">Allocate</button></div></div><div class="result-metrics" id="fitOut"></div></article><article class="panel"><div class="panel-heading"><div><h3>Page replacement</h3><p>Count page faults for a reference string</p></div></div><div class="scheduler-form"><label>Page references<input id="refs" value="7,0,1,2,0,3,0,4,2,3,0,3,2"></label><label>Frames<input id="frames" type="number" min="1" value="3"></label><label>Policy<select id="policy"><option value="fifo">FIFO</option><option value="lru">LRU</option></select></label><div class="scheduler-buttons"><button class="btn btn-primary" id="runPages">Run</button></div></div><div class="result-metrics" id="pageOut"></div></article></section>
       <section class="page" id="page-analytics"><div class="page-heading"><div><div class="eyebrow">INSIGHTS & REPORTS</div><h1>System analytics<span class="heading-period">.</span></h1><p>Understand scheduling efficiency and resource behavior.</p></div></div><article class="panel coming-panel"><div class="coming-icon">⌁</div><h2>Analytics workspace</h2><p>Algorithm comparisons, CPU utilization, throughput, waiting-time analysis and workload insights will appear here.</p><span class="demo-badge">MODULE PLACEHOLDER</span></article></section>
       <section class="page" id="page-activity"><div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Activity log<span class="heading-period">.</span></h1><p>Review actions performed in this browser session.</p></div><button class="btn btn-secondary" id="clearActivity">Clear log</button></div><article class="panel"><div id="activityList" class="activity-list"></div></article></section>
       <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h1>Preferences<span class="heading-period">.</span></h1><p>Make KerNex feel the way you like to work.</p></div></div>
@@ -110,3 +110,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+

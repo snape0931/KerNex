@@ -41,6 +41,24 @@ class FCFS : public NonPreemptive { int key(const Process& p) const override { r
 class SJF : public NonPreemptive { int key(const Process& p) const override { return p.burst; } };
 class PriorityScheduler : public NonPreemptive { int key(const Process& p) const override { return p.priority; } };
 
+class SRTF : public Scheduler {        // preemptive: re-decides every time unit
+public:
+    std::vector<Segment> run(std::vector<Process> jobs) const override {
+        std::vector<Segment> out;
+        for (int time = 0; !jobs.empty(); ++time) {
+            auto rank = [&](const Process& p) {
+                return std::make_tuple(p.arrival > time, p.remaining, p.arrival, p.pid); };
+            auto it = std::min_element(jobs.begin(), jobs.end(),
+                [&](const Process& a, const Process& b) { return rank(a) < rank(b); });
+            if (it->arrival > time) continue;
+            if (!out.empty() && out.back().pid == it->pid && out.back().end == time) ++out.back().end;
+            else out.push_back({it->pid, time, time + 1});
+            if (--it->remaining == 0) jobs.erase(it);
+        }
+        return out;
+    }
+};
+
 class RoundRobin : public Scheduler {
     int quantum;
 public:
@@ -71,6 +89,7 @@ inline std::unique_ptr<Scheduler> makeScheduler(const std::string& a, int q) { /
     if (a == "FCFS") return std::make_unique<FCFS>();
     if (a == "SJF") return std::make_unique<SJF>();
     if (a == "PRIORITY") return std::make_unique<PriorityScheduler>();
+    if (a == "SRTF") return std::make_unique<SRTF>();
     if (a == "RR") return std::make_unique<RoundRobin>(q);
     throw std::invalid_argument("Unknown algorithm");
 }

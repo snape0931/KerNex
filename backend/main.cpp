@@ -1,3 +1,4 @@
+#include <fstream>
 #include <map>
 #include <mutex>
 #include <sstream>
@@ -18,6 +19,19 @@ class ProcessManager {                  // Encapsulates the process table; threa
     std::map<int, Process> table;
     int nextPid = 101;
     std::mutex m;
+    void save() {
+        std::ofstream f("processes.txt");
+        for (auto& [id, p] : table)
+            f << id << ' ' << p.priority << ' ' << p.arrival << ' ' << p.burst << ' ' << p.remaining << ' ' << p.state << ' ' << p.name << '\n';
+    }
+    void load() {
+        std::ifstream f("processes.txt");
+        Process p;
+        while (f >> p.pid >> p.priority >> p.arrival >> p.burst >> p.remaining >> p.state && std::getline(f >> std::ws, p.name)) {
+            table[p.pid] = p;
+            nextPid = std::max(nextPid, p.pid + 1);
+        }
+    }
     void addUnlocked(const std::string& n, int pr, int ar, int bu) {
         table[nextPid] = {nextPid, n, pr, ar, bu, bu, "NEW"};
         ++nextPid;
@@ -28,13 +42,14 @@ class ProcessManager {                  // Encapsulates the process table; threa
         addUnlocked("VS Code", 3, 2, 12); addUnlocked("Discord", 2, 3, 6);
     }
 public:
-    ProcessManager() { seed(); }
-    void reset() { std::lock_guard<std::mutex> l(m); seed(); }
-    void add(const std::string& n, int pr, int ar, int bu) { std::lock_guard<std::mutex> l(m); addUnlocked(n, pr, ar, bu); }
+    ProcessManager() { load(); if (table.empty()) seed(); }
+    void reset() { std::lock_guard<std::mutex> l(m); seed(); save(); }
+    void add(const std::string& n, int pr, int ar, int bu) { std::lock_guard<std::mutex> l(m); addUnlocked(n, pr, ar, bu); save(); }
     void terminate(int pid) {
         std::lock_guard<std::mutex> l(m);
         auto& p = table.at(pid);
         p.state = "TERMINATED"; p.remaining = 0;
+        save();
     }
     std::string list() {
         std::lock_guard<std::mutex> l(m);
@@ -71,6 +86,7 @@ public:
             sep = ",";
             table[j.pid].state = "TERMINATED"; table[j.pid].remaining = 0;
         }
+        save();
         return "{\"total\":" + std::to_string(segs.back().end) + ",\"segments\":[" + g.str() + "],\"results\":[" + r.str() + "]}";
     }
 };
@@ -93,7 +109,7 @@ int main() {
     app.Get("/api/processes", [&](const auto&, auto& res) { json(res, pm.list()); });
     app.Post("/api/processes", [&](const auto& q, auto& res) {
         auto name = q.get_param_value("name");
-        if (name.empty() || name.size() > 96) throw std::invalid_argument("Invalid name");
+        if (name.empty() || name.size() > 96 || name.find_first_of("\r\n") != std::string::npos) throw std::invalid_argument("Invalid name");
         pm.add(name, num(q, "priority", 1, 10), num(q, "arrival", 0, 100000), num(q, "burst", 1, 10000));
         json(res, pm.list());
     });
