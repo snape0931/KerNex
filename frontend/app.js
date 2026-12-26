@@ -1,14 +1,7 @@
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 
-const initialProcesses = [
-  {pid:101,name:"Chrome",priority:2,arrival:0,burst:8,remaining:8,state:"NEW"},
-  {pid:102,name:"Spotify",priority:1,arrival:1,burst:5,remaining:5,state:"NEW"},
-  {pid:103,name:"VS Code",priority:3,arrival:2,burst:12,remaining:12,state:"NEW"},
-  {pid:104,name:"Discord",priority:2,arrival:3,burst:6,remaining:6,state:"NEW"}
-];
-let processes = initialProcesses.map(p=>({...p}));
-let nextPID=105, activity=[], cpuChart=null, chartTick=0;
+let processes=[], activity=[], cpuChart=null, chartTick=0;
 const symbols=["◈","♫","⌘","◉","▣","◇","✦","◎"];
 
 function addActivity(title,detail){
@@ -16,7 +9,7 @@ function addActivity(title,detail){
   renderActivity();
 }
 function toast(message){
-  const el=document.createElement("div");el.className="toast";el.innerHTML=`<b>✓</b>${message}`;
+  const el=document.createElement("div");el.className="toast";el.innerHTML=`<b>✓</b>${escapeHTML(message)}`;
   $("#toastRegion").append(el);setTimeout(()=>el.remove(),3200);
 }
 function statusClass(state){return `state-pill state-${state}`;}
@@ -67,25 +60,30 @@ function closeModal(){$("#processModal").classList.remove("show");}
 $("#newProcess").addEventListener("click",openModal);$("#newProcessTop").addEventListener("click",openModal);
 $("#closeModal").addEventListener("click",closeModal);$("#cancelModal").addEventListener("click",closeModal);
 $("#processModal").addEventListener("click",e=>{if(e.target.id==="processModal")closeModal();});
-$("#processForm").addEventListener("submit",e=>{
+async function api(path,data){
+  try{
+    const res=await fetch(path,data?{method:"POST",body:new URLSearchParams(data)}:undefined);
+    if(!res.ok)throw new Error(await res.text()||"Request failed");
+    return await res.json();
+  }catch(err){toast(err.message);return null;}
+}
+async function sync(path,data){const list=await api(path,data);if(list){processes=list;renderProcesses();}return list;}
+$("#processForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const name=$("#processName").value.trim(),priority=Number($("#processPriority").value),arrival=Number($("#processArrival").value),burst=Number($("#processBurst").value);
-  if(!name||priority<1||arrival<0||burst<1)return;
-  processes.push({pid:nextPID++,name,priority,arrival,burst,remaining:burst,state:"NEW"});
-  addActivity("Process created",`${name} (PID ${nextPID-1}) was added to the process table.`);
-  closeModal();e.target.reset();$("#processPriority").value=2;$("#processArrival").value=0;$("#processBurst").value=5;renderProcesses();toast(`${name} created successfully.`);
+  const name=$("#processName").value.trim();if(!name)return;
+  if(!await sync("/api/processes",{name,priority:$("#processPriority").value,arrival:$("#processArrival").value,burst:$("#processBurst").value}))return;
+  addActivity("Process created",`${name} was added.`);closeModal();e.target.reset();toast(`${name} created.`);
 });
-$("#processTable").addEventListener("click",e=>{
+$("#processTable").addEventListener("click",async e=>{
   const btn=e.target.closest("[data-terminate]");if(!btn)return;
-  const p=processes.find(x=>x.pid===Number(btn.dataset.terminate));if(!p||p.state==="TERMINATED")return;
-  p.state="TERMINATED";p.remaining=0;addActivity("Process terminated",`${p.name} (PID ${p.pid}) was terminated.`);renderProcesses();toast(`${p.name} terminated.`);
+  if(await sync("/api/terminate",{pid:btn.dataset.terminate}))addActivity("Process terminated",`PID ${btn.dataset.terminate} was terminated.`);
 });
 $("#processSearch").addEventListener("input",renderProcesses);$("#statusFilter").addEventListener("change",renderProcesses);
-$("#resetProcesses").addEventListener("click",()=>{processes=initialProcesses.map(p=>({...p}));nextPID=105;addActivity("Demo processes reset","The original four sample processes were restored.");renderProcesses();toast("Demo processes reset.");});
+$("#resetProcesses").addEventListener("click",async()=>{if(await sync("/api/reset",{}))toast("Demo processes reset.");});
 function updateCharts(){
   const done=processes.filter(p=>p.state==="TERMINATED").length;
   const value=Math.min(88,Math.round(15+processes.filter(p=>p.state!=="TERMINATED").reduce((s,p)=>s+p.burst,0)*1.4));
-  const mem=Math.min(92,Math.round(18+processes.reduce((s,p)=>s+p.burst,0)*1.2));
+  const mem=Math.min(92,Math.round(18+processes.filter(p=>p.state!=="TERMINATED").reduce((s,p)=>s+p.burst,0)*1.2));
   $("#metricCpu").innerHTML=`${value}<span>%</span>`;$("#metricMemory").innerHTML=`${mem}<span>%</span>`;
   $("#heroCpu").textContent=`${value}%`;$("#heroMemory").textContent=`${mem}%`;$("#chartCpuValue").textContent=`${value}%`;
   $("#cpuProgress").style.width=`${value}%`;$("#memoryProgress").style.width=`${mem}%`;
@@ -108,44 +106,23 @@ function initChart(){
   }
   cpuChart={data:{labels:Array.from({length:12},(_,i)=>String(i)),datasets:[{data:[18,22,19,31,26,39,33,28,43,36,29,24]}]},update:draw};window.addEventListener("resize",resize);resize();
 }
-function runScheduler(){
-  const algo=$("#algorithm").value,quantum=Math.max(1,Number($("#quantum").value)||3);
-  const jobs=processes.map(p=>({...p,remaining:p.burst}));if(!jobs.length){toast("Create processes before scheduling.");return;}
-  const gantt=[];let time=0,guard=0;
-  if(algo==="FCFS"||algo==="SJF"||algo==="PRIORITY"){
-    while(jobs.some(p=>p.remaining>0)&&guard++<10000){
-      const ready=jobs.filter(p=>p.remaining>0&&p.arrival<=time);
-      if(!ready.length){time=Math.min(...jobs.filter(p=>p.remaining>0).map(p=>p.arrival));continue;}
-      let p;
-      if(algo==="FCFS")p=ready.sort((a,b)=>a.arrival-b.arrival||a.pid-b.pid)[0];
-      else if(algo==="SJF")p=ready.sort((a,b)=>a.burst-b.burst||a.arrival-b.arrival||a.pid-b.pid)[0];
-      else p=ready.sort((a,b)=>a.priority-b.priority||a.arrival-b.arrival||a.pid-b.pid)[0];
-      const start=time;time+=p.remaining;p.remaining=0;gantt.push({p,start,end:time});
-    }
-  }else{
-    const queue=[];let pending=[...jobs].sort((a,b)=>a.arrival-b.arrival||a.pid-b.pid);
-    while((pending.length||queue.length)&&guard++<10000){
-      while(pending.length&&pending[0].arrival<=time)queue.push(pending.shift());
-      if(!queue.length){time=pending[0].arrival;continue;}
-      const p=queue.shift(),start=time,run=Math.min(quantum,p.remaining);time+=run;p.remaining-=run;gantt.push({p,start,end:time});
-      while(pending.length&&pending[0].arrival<=time)queue.push(pending.shift());
-      if(p.remaining>0)queue.push(p);
-    }
-  }
-  const first={},completion={};gantt.forEach(g=>{if(first[g.p.pid]===undefined)first[g.p.pid]=g.start;completion[g.p.pid]=g.end;});
-  let totalWait=0,totalTurn=0;const rows=jobs.map(p=>{const c=completion[p.pid],t=c-p.arrival,w=t-p.burst;totalWait+=w;totalTurn+=t;return {...p,start:first[p.pid],completion:c,waiting:w,turnaround:t};});
-  $("#resultMetrics").innerHTML=[["Average waiting",`${(totalWait/jobs.length).toFixed(2)} ms`],["Average turnaround",`${(totalTurn/jobs.length).toFixed(2)} ms`],["Total CPU time",`${time} ms`],["Segments",gantt.length]].map(([a,b])=>`<div class="result-card"><span>${a}</span><strong>${b}</strong></div>`).join("");
-  $("#gantt").innerHTML=gantt.map(g=>`<div class="gantt-block" style="min-width:${Math.max(75,(g.end-g.start)*20)}px"><strong>${escapeHTML(g.p.name)}</strong><small>${g.start}–${g.end}</small></div>`).join("");
-  $("#ganttAxis").innerHTML=gantt.map(g=>`<span>${g.start} ms</span>`).join("")+`<span>${time} ms</span>`;
-  $("#scheduleTable").innerHTML=rows.map(r=>`<tr><td>${escapeHTML(r.name)}</td><td>${r.start} ms</td><td>${r.completion} ms</td><td>${r.waiting} ms</td><td>${r.turnaround} ms</td></tr>`).join("");
+async function runScheduler(){
+  const algorithm=$("#algorithm").value;
+  const out=await api("/api/schedule",{algorithm,quantum:$("#quantum").value||3});if(!out)return;
+  const avg=k=>(out.results.reduce((s,r)=>s+r[k],0)/out.results.length).toFixed(2);
+  $("#resultMetrics").innerHTML=[["Average waiting",`${avg("waiting")} ms`],["Average turnaround",`${avg("turnaround")} ms`],["Total time",`${out.total} ms`],["Segments",out.segments.length]].map(([a,b])=>`<div class="result-card"><span>${a}</span><strong>${b}</strong></div>`).join("");
+  let end=0;
+  const block=(name,a,b)=>`<div class="gantt-block" style="min-width:${Math.max(75,(b-a)*20)}px"><strong>${escapeHTML(name)}</strong><small>${a}–${b}</small></div>`;
+  $("#gantt").innerHTML=out.segments.map(g=>{const idle=g.start>end?block("Idle",end,g.start):"";end=g.end;return idle+block(g.name,g.start,g.end);}).join("");
+  $("#ganttAxis").innerHTML="";
+  $("#scheduleTable").innerHTML=out.results.map(r=>`<tr><td>${escapeHTML(r.name)}</td><td>${r.start} ms</td><td>${r.completion} ms</td><td>${r.waiting} ms</td><td>${r.turnaround} ms</td></tr>`).join("");
   $("#schedulerEmpty").classList.add("hidden");$("#schedulerOutput").classList.remove("hidden");
-  rows.forEach(r=>{const p=processes.find(x=>x.pid===r.pid);if(p){p.remaining=0;p.state="TERMINATED";}});
-  addActivity("Scheduler executed",`${algo} completed ${jobs.length} processes in ${time} ms.`);renderProcesses();toast(`${algo} simulation completed.`);
+  addActivity("Scheduler executed",`${algorithm} finished in ${out.total} ms.`);await sync("/api/processes");
 }
 $("#runScheduler").addEventListener("click",runScheduler);
 $("#algorithm").addEventListener("change",()=>$("#quantumLabel").classList.toggle("hidden",$("#algorithm").value!=="RR"));
 $("#resetScheduler").addEventListener("click",()=>{$("#schedulerOutput").classList.add("hidden");$("#schedulerEmpty").classList.remove("hidden");toast("Scheduler results cleared.");});
-$("#refreshBtn").addEventListener("click",()=>{renderProcesses();toast("Dashboard refreshed.");});
+$("#refreshBtn").addEventListener("click",async()=>{if(await sync("/api/processes"))toast("Dashboard refreshed.");});
 $("#quickTheme").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="light"?"midnight":"light"));
 function setTheme(theme){document.documentElement.dataset.theme=theme;$$("[data-theme-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.themeChoice===theme));localStorage.setItem("smartos-theme",theme);if(cpuChart)cpuChart.update();}
 function setAccent(accent){document.documentElement.dataset.accent=accent;$$("[data-accent-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.accentChoice===accent));localStorage.setItem("smartos-accent",accent);if(cpuChart)cpuChart.update();}
@@ -174,3 +151,5 @@ $("#overlay").addEventListener("click",()=>{$("#sidebar").classList.remove("mobi
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&!["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)){const pages={"1":"overview","2":"processes","3":"scheduler","4":"memory","5":"analytics"};if(pages[e.key])showPage(pages[e.key]);}});
 loadSettings();initChart();renderProcesses();renderActivity();
 addActivity("SmartOS session started","Local browser simulation initialized.");
+$("#page-overview .eyebrow").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}).toUpperCase();
+sync("/api/processes");
