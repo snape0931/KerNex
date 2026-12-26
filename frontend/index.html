@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1020">
-  <title>SmartOS — System Control Center</title>
+  <title>KerNex — System Control Center</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand-row">
       <div class="brand-mark">S</div>
-      <div class="brand-copy"><strong>SmartOS</strong><span>CONTROL CENTER</span></div>
+      <div class="brand-copy"><strong>KerNex</strong><span>CONTROL CENTER</span></div>
       <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
     </div>
     <div class="workspace-switch">
@@ -39,14 +39,14 @@
       <p>C++ engine served over a REST API</p>
       <div class="engine-meter"><i></i></div>
     </div>
-    <div class="profile-row"><div class="avatar">S</div><div><strong>SmartOS User</strong><small>Administrator</small></div><button class="icon-btn" id="profileMenu">•••</button></div>
+    <div class="profile-row"><div class="avatar">S</div><div><strong>KerNex User</strong><small>Administrator</small></div><button class="icon-btn" id="profileMenu">•••</button></div>
   </aside>
 
   <main class="main-area">
     <header class="topbar">
       <div class="topbar-left">
         <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-        <div class="breadcrumb"><span>SmartOS</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
+        <div class="breadcrumb"><span>KerNex</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
       </div>
       <div class="topbar-actions">
         <div class="system-chip"><span class="pulse-dot"></span> All systems operational</div>
@@ -64,7 +64,7 @@
         </div>
         <div class="hero-banner">
           <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-          <div class="hero-content"><div class="hero-tag"><span class="spark">✦</span> SMARTOS SIMULATION ENVIRONMENT</div><h2>Everything is running<br><em>right on schedule.</em></h2><p>Your local simulation workspace is ready. Start a workload or explore system performance.</p><button class="hero-link" data-goto="scheduler">Explore CPU scheduler <span>→</span></button></div>
+          <div class="hero-content"><div class="hero-tag"><span class="spark">✦</span> KERNEX SIMULATION ENVIRONMENT</div><h2>Everything is running<br><em>right on schedule.</em></h2><p>Your local simulation workspace is ready. Start a workload or explore system performance.</p><button class="hero-link" data-goto="scheduler">Explore CPU scheduler <span>→</span></button></div>
           <div class="hero-visual"><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-core">S<span>OS</span></div><div class="float-tag tag-cpu"><small>CPU LOAD</small><b id="heroCpu">24%</b></div><div class="float-tag tag-memory"><small>MEMORY</small><b id="heroMemory">38%</b></div></div>
         </div>
         <div class="section-head"><div><h3>Resource snapshot</h3><p>Live demo metrics from the browser simulation</p></div><span class="updated-label"><span class="pulse-dot"></span> Updated just now</span></div>
@@ -95,10 +95,10 @@
       <section class="page" id="page-memory"><div class="page-heading"><div><div class="eyebrow">RESOURCE ALLOCATION</div><h1>Memory manager<span class="heading-period">.</span></h1><p>Explore memory allocation and page replacement modules.</p></div></div><div class="metric-grid"><article class="metric-card"><div class="metric-label">Total memory</div><div class="metric-value">8<span> GB</span></div></article><article class="metric-card"><div class="metric-label">Used memory</div><div class="metric-value">3.04<span> GB</span></div></article><article class="metric-card"><div class="metric-label">Free memory</div><div class="metric-value">4.96<span> GB</span></div></article></div><article class="panel coming-panel"><div class="coming-icon">▥</div><h2>Memory lab is coming next</h2><p>First Fit, Best Fit, Worst Fit, paging, fragmentation and FIFO/LRU page replacement will be added here.</p><span class="demo-badge">MODULE PLACEHOLDER</span></article></section>
       <section class="page" id="page-analytics"><div class="page-heading"><div><div class="eyebrow">INSIGHTS & REPORTS</div><h1>System analytics<span class="heading-period">.</span></h1><p>Understand scheduling efficiency and resource behavior.</p></div></div><article class="panel coming-panel"><div class="coming-icon">⌁</div><h2>Analytics workspace</h2><p>Algorithm comparisons, CPU utilization, throughput, waiting-time analysis and workload insights will appear here.</p><span class="demo-badge">MODULE PLACEHOLDER</span></article></section>
       <section class="page" id="page-activity"><div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Activity log<span class="heading-period">.</span></h1><p>Review actions performed in this browser session.</p></div><button class="btn btn-secondary" id="clearActivity">Clear log</button></div><article class="panel"><div id="activityList" class="activity-list"></div></article></section>
-      <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h1>Preferences<span class="heading-period">.</span></h1><p>Make SmartOS feel the way you like to work.</p></div></div>
+      <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h1>Preferences<span class="heading-period">.</span></h1><p>Make KerNex feel the way you like to work.</p></div></div>
         <div class="settings-layout"><article class="panel settings-panel"><div class="settings-title"><div><h3>Appearance</h3><p>Customize the look and feel of your dashboard.</p></div></div><div class="setting-row"><div><strong>Color theme</strong><small>Choose a workspace background</small></div><div class="theme-options"><button class="theme-swatch selected" data-theme-choice="midnight"><i class="swatch-midnight"></i><span>Midnight</span></button><button class="theme-swatch" data-theme-choice="light"><i class="swatch-light"></i><span>Light</span></button><button class="theme-swatch" data-theme-choice="oled"><i class="swatch-oled"></i><span>OLED</span></button><button class="theme-swatch" data-theme-choice="slate"><i class="swatch-slate"></i><span>Slate</span></button></div></div><div class="setting-row"><div><strong>Accent color</strong><small>Pick your preferred highlight color</small></div><div class="accent-options"><button class="accent-dot selected" data-accent-choice="violet" aria-label="Violet"></button><button class="accent-dot" data-accent-choice="blue" aria-label="Blue"></button><button class="accent-dot" data-accent-choice="cyan" aria-label="Cyan"></button><button class="accent-dot" data-accent-choice="green" aria-label="Green"></button><button class="accent-dot" data-accent-choice="orange" aria-label="Orange"></button><button class="accent-dot" data-accent-choice="rose" aria-label="Rose"></button></div></div><div class="setting-row"><div><strong>Interface density</strong><small>Adjust spacing across the dashboard</small></div><select id="densitySelect" class="compact-select"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="spacious">Spacious</option></select></div><div class="setting-row"><div><strong>Reduce motion</strong><small>Limit interface animations</small></div><label class="switch"><input type="checkbox" id="motionToggle"><span></span></label></div><div class="setting-row"><div><strong>Compact sidebar</strong><small>Show icons only to save space</small></div><label class="switch"><input type="checkbox" id="sidebarToggle"><span></span></label></div><div class="setting-row"><div><strong>Show keyboard shortcuts</strong><small>Display shortcut hints in navigation</small></div><label class="switch"><input type="checkbox" id="shortcutsToggle" checked><span></span></label></div><div class="settings-footer"><button class="btn btn-secondary" id="resetSettings">Reset preferences</button><span id="settingsSaved">Changes are saved automatically</span></div></article><article class="panel preview-panel"><h3>Preview</h3><p>Your workspace appearance</p><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i></div><div class="preview-content"><div class="preview-side"></div><div class="preview-main"><div></div><div></div><div></div><div></div></div></div></div><div class="preview-note">Your preferences apply immediately and are saved in this browser.</div></article></div>
       </section>
-      <footer class="footer"><span>© 2026 SmartOS · Operating System Simulator</span><span>Built for learning <b>✦</b></span></footer>
+      <footer class="footer"><span>© 2026 KerNex · Operating System Simulator</span><span>Built for learning <b>✦</b></span></footer>
     </div>
   </main>
 </div>
@@ -106,7 +106,7 @@
 <div class="overlay" id="overlay"></div>
 <div class="modal-backdrop" id="processModal"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">PROCESS CONTROL</div><h2>Create a process</h2><p>Add a workload to the local simulation.</p></div><button class="icon-btn" id="closeModal">×</button></div><form id="processForm"><label>Process name<input id="processName" required maxlength="24" placeholder="e.g. Browser"></label><div class="form-grid"><label>Priority<input id="processPriority" type="number" min="1" max="10" value="2" required></label><label>Arrival time<input id="processArrival" type="number" min="0" value="0" required></label><label class="full-field">Burst time (ms)<input id="processBurst" type="number" min="1" value="5" required></label></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Create process <span>→</span></button></div></form></div></div>
 <div class="toast-region" id="toastRegion"></div>
-<div class="notification-popover hidden" id="notificationPopover"><strong>Notifications</strong><p>You're all caught up. SmartOS is running with the C++ engine.</p></div>
+<div class="notification-popover hidden" id="notificationPopover"><strong>Notifications</strong><p>You're all caught up. KerNex is running with the C++ engine.</p></div>
 <script src="app.js"></script>
 </body>
 </html>

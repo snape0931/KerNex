@@ -124,21 +124,21 @@ $("#algorithm").addEventListener("change",()=>$("#quantumLabel").classList.toggl
 $("#resetScheduler").addEventListener("click",()=>{$("#schedulerOutput").classList.add("hidden");$("#schedulerEmpty").classList.remove("hidden");toast("Scheduler results cleared.");});
 $("#refreshBtn").addEventListener("click",async()=>{if(await sync("/api/processes"))toast("Dashboard refreshed.");});
 $("#quickTheme").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="light"?"midnight":"light"));
-function setTheme(theme){document.documentElement.dataset.theme=theme;$$("[data-theme-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.themeChoice===theme));localStorage.setItem("smartos-theme",theme);if(cpuChart)cpuChart.update();}
-function setAccent(accent){document.documentElement.dataset.accent=accent;$$("[data-accent-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.accentChoice===accent));localStorage.setItem("smartos-accent",accent);if(cpuChart)cpuChart.update();}
+function setTheme(theme){document.documentElement.dataset.theme=theme;$$("[data-theme-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.themeChoice===theme));localStorage.setItem("kernex-theme",theme);if(cpuChart)cpuChart.update();}
+function setAccent(accent){document.documentElement.dataset.accent=accent;$$("[data-accent-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.accentChoice===accent));localStorage.setItem("kernex-accent",accent);if(cpuChart)cpuChart.update();}
 $$("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeChoice)));
 $$("[data-accent-choice]").forEach(b=>b.addEventListener("click",()=>setAccent(b.dataset.accentChoice)));
-$("#densitySelect").addEventListener("change",e=>{document.documentElement.dataset.density=e.target.value;localStorage.setItem("smartos-density",e.target.value);});
-$("#motionToggle").addEventListener("change",e=>{document.documentElement.classList.toggle("reduce-motion",e.target.checked);localStorage.setItem("smartos-motion",e.target.checked);});
-$("#sidebarToggle").addEventListener("change",e=>{const collapsed=e.target.checked;$("#sidebar").classList.toggle("collapsed",collapsed);localStorage.setItem("smartos-sidebar",collapsed);});
-$("#shortcutsToggle").addEventListener("change",e=>{$$(".nav-item kbd").forEach(k=>k.style.display=e.target.checked?"":"none");localStorage.setItem("smartos-shortcuts",e.target.checked);});
-$("#resetSettings").addEventListener("click",()=>{setTheme("midnight");setAccent("violet");$("#densitySelect").value="comfortable";document.documentElement.dataset.density="comfortable";$("#motionToggle").checked=false;document.documentElement.classList.remove("reduce-motion");$("#sidebarToggle").checked=false;$("#sidebar").classList.remove("collapsed");$("#shortcutsToggle").checked=true;$$(".nav-item kbd").forEach(k=>k.style.display="");["smartos-density","smartos-motion","smartos-sidebar","smartos-shortcuts"].forEach(k=>localStorage.removeItem(k));toast("Preferences restored to defaults.");});
+$("#densitySelect").addEventListener("change",e=>{document.documentElement.dataset.density=e.target.value;localStorage.setItem("kernex-density",e.target.value);});
+$("#motionToggle").addEventListener("change",e=>{document.documentElement.classList.toggle("reduce-motion",e.target.checked);localStorage.setItem("kernex-motion",e.target.checked);});
+$("#sidebarToggle").addEventListener("change",e=>{const collapsed=e.target.checked;$("#sidebar").classList.toggle("collapsed",collapsed);localStorage.setItem("kernex-sidebar",collapsed);});
+$("#shortcutsToggle").addEventListener("change",e=>{$$(".nav-item kbd").forEach(k=>k.style.display=e.target.checked?"":"none");localStorage.setItem("kernex-shortcuts",e.target.checked);});
+$("#resetSettings").addEventListener("click",()=>{setTheme("midnight");setAccent("violet");$("#densitySelect").value="comfortable";document.documentElement.dataset.density="comfortable";$("#motionToggle").checked=false;document.documentElement.classList.remove("reduce-motion");$("#sidebarToggle").checked=false;$("#sidebar").classList.remove("collapsed");$("#shortcutsToggle").checked=true;$$(".nav-item kbd").forEach(k=>k.style.display="");["kernex-density","kernex-motion","kernex-sidebar","kernex-shortcuts"].forEach(k=>localStorage.removeItem(k));toast("Preferences restored to defaults.");});
 function loadSettings(){
-  const theme=localStorage.getItem("smartos-theme")||"midnight",accent=localStorage.getItem("smartos-accent")||"violet",density=localStorage.getItem("smartos-density")||"comfortable";
+  const theme=localStorage.getItem("kernex-theme")||"midnight",accent=localStorage.getItem("kernex-accent")||"violet",density=localStorage.getItem("kernex-density")||"comfortable";
   setTheme(theme);setAccent(accent);document.documentElement.dataset.density=density;$("#densitySelect").value=density;
-  const motion=localStorage.getItem("smartos-motion")==="true";$("#motionToggle").checked=motion;document.documentElement.classList.toggle("reduce-motion",motion);
-  const collapsed=localStorage.getItem("smartos-sidebar")==="true";$("#sidebarToggle").checked=collapsed;$("#sidebar").classList.toggle("collapsed",collapsed);
-  const shortcuts=localStorage.getItem("smartos-shortcuts")!=="false";$("#shortcutsToggle").checked=shortcuts;if(!shortcuts)$$(".nav-item kbd").forEach(k=>k.style.display="none");
+  const motion=localStorage.getItem("kernex-motion")==="true";$("#motionToggle").checked=motion;document.documentElement.classList.toggle("reduce-motion",motion);
+  const collapsed=localStorage.getItem("kernex-sidebar")==="true";$("#sidebarToggle").checked=collapsed;$("#sidebar").classList.toggle("collapsed",collapsed);
+  const shortcuts=localStorage.getItem("kernex-shortcuts")!=="false";$("#shortcutsToggle").checked=shortcuts;if(!shortcuts)$$(".nav-item kbd").forEach(k=>k.style.display="none");
 }
 $("#notificationsBtn").addEventListener("click",()=>$("#notificationPopover").classList.toggle("hidden"));
 document.addEventListener("click",e=>{if(!e.target.closest("#notificationsBtn")&&!e.target.closest("#notificationPopover"))$("#notificationPopover").classList.add("hidden");});
@@ -150,6 +150,6 @@ $("#sidebarClose").addEventListener("click",()=>{$("#sidebar").classList.remove(
 $("#overlay").addEventListener("click",()=>{$("#sidebar").classList.remove("mobile-open");$("#overlay").classList.remove("show");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&!["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)){const pages={"1":"overview","2":"processes","3":"scheduler","4":"memory","5":"analytics"};if(pages[e.key])showPage(pages[e.key]);}});
 loadSettings();initChart();renderProcesses();renderActivity();
-addActivity("SmartOS session started","Local browser simulation initialized.");
+addActivity("KerNex session started","Local browser simulation initialized.");
 $("#page-overview .eyebrow").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}).toUpperCase();
 sync("/api/processes");
